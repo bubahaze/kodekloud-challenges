@@ -1,0 +1,8 @@
+- name: "Install packages"
+  hosts: appservers
+  becomes: yes
+  tasks:
+    - name: "Install zip package"
+      yum:
+        name: zip
+        state: latest
