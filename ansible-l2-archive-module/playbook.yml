@@ -1,0 +1,16 @@
+- name: "Create and copy archive"
+  hosts: appservers
+  become: yes
+  tasks:
+    - name: "Create archive"
+      community.general.archive:
+        path: /usr/src/sysops/
+        dest: /tmp/media.tar.gz
+    - name: "Copy archive"
+      command: cp /tmp/media.tar.gz /opt/sysops
+    - name: "Set file permissions"
+      file:
+        path: /opt/sysops/media.tar.gz
+        owner: '{{ ansible_user }}'
+        group: '{{ ansible_user }}'
+        mode: '0644'
