@@ -1,0 +1,15 @@
+- name: 'Unarchive package'
+  hosts: appservers
+  become: yes
+  tasks:
+    - name: 'Unarchive package'
+      unarchive:
+        src: /usr/src/itadmin/nautilus.zip
+        dest: /opt/itadmin
+    - name: 'Set up permissions'
+      file:
+        path: /opt/itadmin
+        recurse: true
+        owner: '{{ ansible_user }}'
+        group: '{{ ansible_user }}'
+        mode: '0744'
