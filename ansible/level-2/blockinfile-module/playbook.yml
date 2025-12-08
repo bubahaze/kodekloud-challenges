@@ -1,0 +1,22 @@
+- name: 'Initial config of httpd'
+  hosts: appservers
+  become: yes
+  tasks:
+    - yum:
+        name: httpd
+        state: installed
+    - service:
+        name: httpd
+        state: started
+    - blockinfile:
+        path: /var/www/html/index.html
+        create: true
+        block: |
+          Welcome to XfusionCorp!
+
+          This is  Nautilus sample file, created using Ansible!
+
+          Please do not modify this file manually!
+        owner: apache
+        group: apache
+        mode: '0744'
