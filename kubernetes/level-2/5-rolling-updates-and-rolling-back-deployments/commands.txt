@@ -1,0 +1,13 @@
+kubectl apply -f httpd-deploy.yaml
+
+# Perform Rolling Update
+kubectl set image deployments/httpd-deploy httpd=httpd:2.4.43 -n devops
+
+Verify:
+kubectl rollout status deployments/httpd-deploy -n devops
+
+Undo deployment:
+kubectl rollout undo deployments/httpd-deploy -n devops
+
+Verify:
+kubectl describe deployments httpd-deploy -n devops | grep Image
