@@ -1,0 +1,2 @@
+docker image pull nginx:alpine-perl
+docker run -d -p 6100:80 --name beta nginx:alpine-perl

@@ -1,0 +1,23 @@
+services:
+  webservice:
+    container_name: php_web
+    image: php:7.2-apache
+    ports:
+      - "8084:80"
+    volumes:
+      - /var/www/html:/var/www/html
+    depends_on:
+      - dbservice
+
+  dbservice:
+    container_name: mysql_web
+    image: mariadb:latest
+    ports:
+      - "3306:3306"
+    volumes:
+      - /var/lib/mysql:/var/lib/mysql
+    environment:
+      MYSQL_DATABASE: database_web
+      MYSQL_USER: myuser
+      MYSQL_PASSWORD: asdfghkl98765432
+      MYSQL_ROOT_PASSWORD: "fdgjopf3-9-45i-30i0-"

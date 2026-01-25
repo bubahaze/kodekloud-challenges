@@ -1,0 +1,2 @@
+docker compose up -f /opt/finance/docker-compose.yml -docker
+docker compose ps
